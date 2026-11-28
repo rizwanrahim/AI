@@ -1,11 +1,12 @@
 # Copilot Instructions
 
 ## Skills
-Read the matching skill before starting a task. Each skill lives in `./skills/<name>/SKILL.md` (paths relative to this file); its front-matter `description` says when to use it. Available: `azure-devops`, `unit-test`, `resolve-comment`, `plan-it`, `git-message`, `bug-summary`, `apply-pr`.
+Read the matching skill before starting a task. Each skill lives in `./skills/<name>/SKILL.md` (paths relative to this file); its front-matter `description` says when to use it. Available: `azure-devops`, `unit-test`, `resolve-comment`, `plan-it`, `git-message`, `bug-summary`, `apply-pr`, `project-conventions`.
 
 Shared rules live in `./skills/shared/conventions.md`; shared script code lives in `./skills/shared/azure-devops.psm1`. Scripts are PowerShell (Windows PowerShell 5.1 or 7).
 
 ## Rules
+- Before changing code, inspect nearby examples and follow the project's existing structure, naming, formatting, and patterns for the relevant React, ASP.NET Web API, and SQL/DACPAC components. Do not invent conventions; call out conflicts or necessary deviations.
 - Start every new task (story, bug, feature, or change request) with a plan, before touching code. Follow `./skills/plan-it/SKILL.md`. Skip the plan for simple questions, trivial edits (one file, no logic change, e.g. typo, rename, comment), and any task handled by a skill other than `plan-it`.
   - User gave a `.md` file: append the plan to that file and reply only `check the plan <filename.md>`.
   - Otherwise: show the plan in chat and wait for approval, then implement it.

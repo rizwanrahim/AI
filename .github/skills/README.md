@@ -11,6 +11,7 @@ Each skill lives in `<name>/SKILL.md`. Shared rules are in `shared/conventions.m
 | `git-message` | Generate a commit message | Git diff | One commit-message line |
 | `bug-summary` | Summarize a completed bug fix | Diff and bug context | Root cause and nature of fix |
 | `azure-devops` | Fetch and save a work item | Work-item ID/URL and output path | Markdown work-item entry |
+| `project-conventions` | Set up or update project coding conventions | Project files | Approved project-specific instructions |
 
 ## Shared rules
 - Azure DevOps authentication: `shared/conventions.md`
