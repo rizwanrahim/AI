@@ -1,5 +1,5 @@
 <#
-Lists active/pending comment threads on an Azure DevOps pull request.
+Lists active comment threads on an Azure DevOps pull request (pending threads are also shown).
 Usage: .\get-pr-comments.ps1 -Url https://dev.azure.com/myorg/myproject/_git/myrepo/pullrequest/42
 Also supports https://{org}.visualstudio.com/{project}/_git/{repo}/pullrequest/{id}
 #>
@@ -13,7 +13,7 @@ Import-Module (Join-Path $PSScriptRoot '..\shared\azure-devops.psm1') -Force
 if ($Url -match 'dev\.azure\.com/([^/]+)/([^/]+)/_git/([^/]+)/pullrequest/(\d+)') {
     $baseUrl = "https://dev.azure.com/$($Matches[1])"
 }
-elseif ($Url -match '//([^/.]+)\.visualstudio\.com/([^/]+)/_git/([^/]+)/pullrequest/(\d+)') {
+elseif ($Url -match '//([^/.]+)\.visualstudio\.com/(?:DefaultCollection/)?([^/]+)/_git/([^/]+)/pullrequest/(\d+)') {
     $baseUrl = "https://$($Matches[1]).visualstudio.com"
 }
 else {
@@ -26,7 +26,7 @@ $threads = (Invoke-AzDoApi -Url $threadsUrl -NotFoundMessage "PR $prId not found
 
 $shown = 0
 foreach ($thread in $threads) {
-    if ($thread.isDeleted -or $thread.status -ne 'active') { continue }
+    if ($thread.isDeleted -or $thread.status -notin 'active', 'pending') { continue }
 
     # Skip system and deleted comments
     $comments = @($thread.comments | Where-Object { $_.commentType -ne 'system' -and -not $_.isDeleted })
@@ -37,8 +37,9 @@ foreach ($thread in $threads) {
     $context = $thread.threadContext
     if ($context) {
         $file = $context.filePath
-        if     ($context.rightFileStart) { $line = $context.rightFileStart.line }
-        elseif ($context.leftFileStart)  { $line = $context.leftFileStart.line }
+        $start = if ($context.rightFileStart) { $context.rightFileStart.line } elseif ($context.leftFileStart) { $context.leftFileStart.line }
+        $end   = if ($context.rightFileEnd)   { $context.rightFileEnd.line }   elseif ($context.leftFileEnd)   { $context.leftFileEnd.line }
+        $line = if ($end -and $end -ne $start) { "$start-$end" } else { "$start" }
     }
 
     $shown++

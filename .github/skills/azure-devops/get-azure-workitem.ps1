@@ -65,6 +65,10 @@ function New-MarkdownEntry {
 
 - **Type:** $type
 - **Id:** $Id
+- **State:** $($Fields.'System.State')
+- **Area:** $($Fields.'System.AreaPath')
+- **Iteration:** $($Fields.'System.IterationPath')
+- **Tags:** $($Fields.'System.Tags')
 
 ### Description
 $(ConvertTo-MarkdownText $Fields.'System.Description')
@@ -93,9 +97,15 @@ function Save-MarkdownEntry {
     $exists = (Test-Path $fullPath) -and (Select-String -Path $fullPath -Pattern "^## \[$([regex]::Escape($Id))\] " -Quiet)
 
     if ($exists) {
+        # Entries end with a "---" line; refuse to rewrite if this one has no terminator
         $pattern = "(?ms)^## \[$([regex]::Escape($Id))\] .*?^---\r?\n(?:\r?\n)?(?=^## \[|\z)"
+        $current = Get-Content $fullPath -Raw
+        $match = [regex]::Match($current, $pattern)
+        if (-not $match.Success -or ([regex]::Matches($match.Value, '(?m)^## \[')).Count -gt 1) {
+            throw "Entry [$Id] in $fullPath has no closing '---' line. Fix the file and retry."
+        }
         # Scriptblock avoids "$" being read as a replacement token
-        $updated = [regex]::Replace((Get-Content $fullPath -Raw), $pattern, { $Entry })
+        $updated = [regex]::Replace($current, $pattern, { $Entry })
         [IO.File]::WriteAllText($fullPath, $updated, $utf8NoBom)
     }
     else {
@@ -103,7 +113,7 @@ function Save-MarkdownEntry {
     }
 }
 
-$url = "https://dev.azure.com/$Org/$([uri]::EscapeDataString($Project))/_apis/wit/workitems/${Id}?api-version=7.1"
+$url = "https://dev.azure.com/$([uri]::EscapeDataString($Org))/$([uri]::EscapeDataString($Project))/_apis/wit/workitems/${Id}?api-version=7.1"
 $fields = (Invoke-AzDoApi -Url $url -NotFoundMessage "Work item $Id not found: check org, project, and Id.").fields
 
 Save-MarkdownEntry -Path $OutFile -Entry (New-MarkdownEntry -Fields $fields)

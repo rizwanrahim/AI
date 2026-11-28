@@ -5,7 +5,7 @@ description: Writes two detailed messages for a fixed bug, Root cause and Nature
 
 # Bug Summary
 
-Read the changes (`git diff HEAD` for staged plus unstaged, or `git diff <base>...HEAD` if already committed) and any bug context given. Output exactly these two sections and nothing else:
+Read the changes (`git diff HEAD` for staged plus unstaged, or `git diff <base>...HEAD` if already committed; `git status --short` shows untracked files, which the diff omits, so read those directly) and any bug context given. Get exact line numbers from the diff hunk headers (`@@ -old,len +new,len @@`): old numbers for the faulty code, new numbers for the fix; use `git blame` if a hunk is ambiguous. Output exactly these two sections and nothing else (the only exception is asking a question when the cause is unclear, see Rules):
 
 **Root cause**
 <paragraph>
@@ -21,4 +21,4 @@ Read the changes (`git diff HEAD` for staged plus unstaged, or `git diff <base>.
 - Be specific; name real files, functions, and values from the diff. Never write "fixed the issue" or "updated the code".
 - Describe the cause, not the symptom; don't restate the bug title.
 - Plain wording a reviewer can paste into a PR or work item. No tests, ticket numbers, or commit-style prefixes unless asked.
-- If the cause isn't clear from the diff, ask instead of guessing.
+- If the cause isn't clear from the diff, ask instead of guessing (this replaces the two-section output).

@@ -5,7 +5,7 @@ description: Replies to PR review comments with a one-paragraph, status-prefixed
 
 # Resolve PR Review Comment
 
-Uses `../shared/conventions.md` (**Azure DevOps auth**, **File references**). The PAT always comes from env var `AZDO_PAT`; never print or leak it.
+Uses `../shared/conventions.md` (**Azure DevOps auth**, **File references**).
 
 ## Input modes
 - **Screenshot:** read the comment(s) from the image, then go to Workflow.
@@ -26,8 +26,8 @@ Uses `../shared/conventions.md` (**Azure DevOps auth**, **File references**). Th
 
 ## Reply format
 `<Prefix>: <what changed and where, or the concrete reason nothing changed>`
-- One paragraph; no line breaks, lists, quotes, apologies, or filler.
-- Include a `file-name:line` reference, always required for `No change:`.
+- One paragraph; no line breaks, lists, quotes, apologies, or filler. Prefixes are capitalised on purpose (unlike `git-message`).
+- Always include a `file-name:line` reference.
 
 ## Prefixes
 - `Fixed:` real issue, code changed
@@ -43,3 +43,7 @@ Uses `../shared/conventions.md` (**Azure DevOps auth**, **File references**). Th
 Fixed: added a null check before dereferencing the response in `client.ts:58`.
 
 No change: the value is already validated by the caller in `handler.ts:20`, so a second check here would be redundant.
+
+Question: should the retry limit in `client.ts:75` come from config or stay hardcoded at 3?
+
+Deferred: valid, but moving this to a shared helper touches `api.ts:12` and several other modules, so it is out of scope for this PR.

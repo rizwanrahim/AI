@@ -5,7 +5,7 @@ description: Fetches an Azure DevOps story or bug (id, title, description, accep
 
 # Azure DevOps Work Item
 
-Always authenticate with the PAT in env var `AZDO_PAT`; never print or leak it. Follow the **Azure DevOps auth** rules in `../shared/conventions.md` (PAT scope: Work Items - Read).
+Follow the **Azure DevOps auth** rules in `../shared/conventions.md` (PAT scope: Work Items - Read).
 
 ## Inputs
 - Work item ID or URL `https://dev.azure.com/{org}/{project}/_workitems/edit/{id}`.
@@ -16,14 +16,15 @@ Always authenticate with the PAT in env var `AZDO_PAT`; never print or leak it. 
 1. Run the script next to this file:
    ```powershell
    .\get-azure-workitem.ps1 -Id <id> -OutFile <path-to-md>
+   .\get-azure-workitem.ps1 -Url <work-item-url> -OutFile <path-to-md>
    ```
-   Add `-Org <org> -Project <project>` only to override the git remote values.
-   or with a URL: `.\get-azure-workitem.ps1 -Url <work-item-url> -OutFile <path-to-md>`
+   Add `-Org <org> -Project <project>` (with `-Id`) only to override the git remote values.
 2. Reply with the script's one-line output (`Saved! [<id>] <title> -> <file path>`) and stop.
 
 ## Script behavior (do not reimplement)
 - Appends new items; replaces the section if the Id already exists.
-- Bug -> Repro Steps; Story/other -> Acceptance Criteria. Empty fields -> `_None provided._`. HTML is stripped.
+- Bug -> Repro Steps; every other type (Story, Task, Feature, Epic) -> Acceptance Criteria. Empty fields -> `_None provided._`. HTML is stripped.
+- Also saved: Type, Id, State, Area, Iteration, and Tags.
 
 ## Example output
 ```markdown
@@ -31,6 +32,10 @@ Always authenticate with the PAT in env var `AZDO_PAT`; never print or leak it. 
 
 - **Type:** Bug
 - **Id:** 12399
+- **State:** Active
+- **Area:** Web\Auth
+- **Iteration:** Sprint 12
+- **Tags:** login
 
 ### Description
 Submitting the login form with an empty username returns an HTTP 500 error.
