@@ -26,7 +26,7 @@ Uses `../shared/conventions.md` (**Azure DevOps auth**, **File references**).
 
 ## Workflow (per comment)
 1. Read the full thread and the code it points to, including callers and middleware.
-2. Decide if it is valid. Change code only for a real bug, security risk, performance issue, broken requirement, or an explicit reviewer request.
+2. Decide if it is valid. Change code only for a real bug, security risk, performance issue, broken requirement, or an explicit reviewer request. If the comment comes from a code critic (automated or critic-style reviewer, not a human teammate's explicit request), avoid changing code unless it is really required; otherwise reply `False positive:` with the reason.
 3. If a change is needed, make a focused fix touching only what was asked; run the smallest relevant build only. Run tests only if the reviewer asked for one (step 4).
 4. If a test is requested, use the `unit-test` skill (`../unit-test/SKILL.md`).
 5. If no change is needed, edit nothing.
@@ -42,18 +42,26 @@ Uses `../shared/conventions.md` (**Azure DevOps auth**, **File references**).
 ## Prefixes
 - `Fixed:` real issue, code changed
 - `Added:` new test, check, or comment added as requested
-- `Updated:` behavior, naming, or docs changed as suggested
+- `Updated:` behavior, wording, or docs changed as suggested
 - `Removed:` code deleted as suggested
-- `Resolved:` already handled by another change or a combined fix
-- `No change:` not applied (invalid, handled upstream, or by design), with reason
-- `Question:` unclear; needs clarification before any change
-- `Deferred:` valid but out of scope for this PR, with reason
+- `Resolved:` the issue is already fixed by another change or a combined fix in this PR
+- `False positive:` the comment flags a problem that does not exist, with reason
+- `Already handled:` another layer, caller, or middleware already covers it
+- `Won't fix:` valid or preference-based, but deliberately not changing it (trade-off, low value, out of scope), with reason
+- `Renamed:` only naming changed
+- `Reverted:` earlier change undone as suggested
+- `Moved:` code relocated to another file or layer
+- `Extracted:` logic pulled into a helper or shared method
+- `Verified:` checked and confirmed it works (tests, build, or manual); no change needed
+- `Acknowledged:` noted as a nit or preference; no change needed
+
+Use only these prefixes; pick the first that fits and do not combine them.
 
 ## Examples
 Fixed: added a null check before dereferencing the response in `client.ts:58`.
 
-No change: the value is already validated by the caller in `handler.ts:20`, so a second check here would be redundant.
+False positive: the value is already validated by the caller in `handler.ts:20`, so a second check here would be redundant.
 
-Question: should the retry limit in `client.ts:75` come from config or stay hardcoded at 3?
+Already handled: the retry limit in `client.ts:75` is enforced by the gateway middleware in `gateway.ts:30`.
 
-Deferred: valid, but moving this to a shared helper touches `api.ts:12` and several other modules, so it is out of scope for this PR.
+Won't fix: moving this to a shared helper touches `api.ts:12` and several other modules, so it is out of scope for this PR.
