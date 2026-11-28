@@ -5,7 +5,7 @@ description: Replies to PR review comments with a one-paragraph, status-prefixed
 
 # Resolve PR Review Comment
 
-Uses `../shared/conventions.md` (**Azure DevOps auth**, **File references**).
+Uses `../shared/conventions.md` (**Azure DevOps auth**, **File references**). The PAT always comes from env var `AZDO_PAT`; never print or leak it.
 
 ## Input modes
 - **Screenshot:** read the comment(s) from the image, then go to Workflow.
@@ -22,11 +22,11 @@ Uses `../shared/conventions.md` (**Azure DevOps auth**, **File references**).
 3. If a change is needed, make a focused fix touching only what was asked; run the smallest relevant build only. Run tests only if the reviewer asked for one (step 4).
 4. If a test is requested, use the `unit-test` skill (`../unit-test/SKILL.md`).
 5. If no change is needed, edit nothing.
-6. Output the reply.
+6. Output the reply as text for the user to paste into the PR. Never post it to the PR yourself.
 
 ## Reply format
 `<Prefix>: <what changed and where, or the concrete reason nothing changed>`
-- One line/paragraph; no line breaks, lists, quotes, apologies, or filler.
+- One paragraph; no line breaks, lists, quotes, apologies, or filler.
 - Include a `file-name:line` reference, always required for `No change:`.
 
 ## Prefixes

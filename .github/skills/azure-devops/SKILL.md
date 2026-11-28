@@ -5,7 +5,7 @@ description: Fetches an Azure DevOps story or bug (id, title, description, accep
 
 # Azure DevOps Work Item
 
-Follow the **Azure DevOps auth** rules in `../shared/conventions.md` (PAT scope: Work Items - Read).
+Always authenticate with the PAT in env var `AZDO_PAT`; never print or leak it. Follow the **Azure DevOps auth** rules in `../shared/conventions.md` (PAT scope: Work Items - Read).
 
 ## Inputs
 - Work item ID or URL `https://dev.azure.com/{org}/{project}/_workitems/edit/{id}`. Ask for `org`/`project` if not in the URL.
@@ -16,6 +16,7 @@ Follow the **Azure DevOps auth** rules in `../shared/conventions.md` (PAT scope:
    ```powershell
    .\get-azure-workitem.ps1 -Org <org> -Project <project> -Id <id> -OutFile <path-to-md>
    ```
+   or with a URL: `.\get-azure-workitem.ps1 -Url <work-item-url> -OutFile <path-to-md>`
 2. Reply with the script's one-line output (`Saved! [<id>] <title> -> <file path>`) and stop.
 
 ## Script behavior (do not reimplement)

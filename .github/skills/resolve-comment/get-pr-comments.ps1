@@ -1,4 +1,4 @@
-﻿<#
+<#
 Lists active/pending comment threads on an Azure DevOps pull request.
 Usage: .\get-pr-comments.ps1 -Url https://dev.azure.com/myorg/myproject/_git/myrepo/pullrequest/42
 Also supports https://{org}.visualstudio.com/{project}/_git/{repo}/pullrequest/{id}
@@ -26,7 +26,7 @@ $threads = (Invoke-AzDoApi -Url $threadsUrl -NotFoundMessage "PR $prId not found
 
 $shown = 0
 foreach ($thread in $threads) {
-    if ($thread.isDeleted -or $thread.status -notin 'active', 'pending') { continue }
+    if ($thread.isDeleted -or $thread.status -ne 'active') { continue }
 
     # Skip system and deleted comments
     $comments = @($thread.comments | Where-Object { $_.commentType -ne 'system' -and -not $_.isDeleted })

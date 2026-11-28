@@ -1,15 +1,24 @@
-﻿<#
+<#
 Saves an Azure DevOps story/bug to a Markdown file (replaces existing entry).
 Usage: .\get-azure-workitem.ps1 -Org myorg -Project myproject -Id 12345 -OutFile C:\notes\items.md
+   or: .\get-azure-workitem.ps1 -Url https://dev.azure.com/myorg/myproject/_workitems/edit/12345 -OutFile C:\notes\items.md
+Auth: PAT from env var AZDO_PAT (never printed).
 #>
+[CmdletBinding(DefaultParameterSetName = 'Parts')]
 param(
-    [Parameter(Mandatory)][string]$Org,
-    [Parameter(Mandatory)][string]$Project,
-    [Parameter(Mandatory)][int]$Id,
+    [Parameter(Mandatory, ParameterSetName = 'Parts')][string]$Org,
+    [Parameter(Mandatory, ParameterSetName = 'Parts')][string]$Project,
+    [Parameter(Mandatory, ParameterSetName = 'Parts')][int]$Id,
+    [Parameter(Mandatory, ParameterSetName = 'Url')][string]$Url,
     [Parameter(Mandatory)][string]$OutFile
 )
 
 $ErrorActionPreference = 'Stop'
+
+if ($PSCmdlet.ParameterSetName -eq 'Url') {
+    if ($Url -notmatch 'dev\.azure\.com/([^/]+)/([^/]+)/_workitems/edit/(\d+)') { throw "Unsupported work item URL: $Url" }
+    $Org, $Project, $Id = $Matches[1], [uri]::UnescapeDataString($Matches[2]), [int]$Matches[3]
+}
 Import-Module (Join-Path $PSScriptRoot '..\shared\azure-devops.psm1') -Force
 
 # Extra section per work item type
@@ -24,6 +33,9 @@ function ConvertTo-MarkdownText {
     if ([string]::IsNullOrWhiteSpace($Html)) { return '_None provided._' }
 
     $text = $Html
+    $text = $text -replace '(?is)<pre[^>]*>(.*?)</pre>', "`n```````n`$1`n```````n"
+    $text = $text -replace '(?is)<a\s[^>]*href="([^"]*)"[^>]*>(.*?)</a>', '[$2]($1)'
+    $text = $text -replace '(?i)</?code[^>]*>', '`'
     $text = $text -replace '(?i)<br\s*/?>', "`n"
     $text = $text -replace '(?i)</(p|div|h\d|tr)>', "`n"
     $text = $text -replace '(?i)<li[^>]*>', '- '
@@ -70,10 +82,10 @@ function Save-MarkdownEntry {
         New-Item -ItemType Directory -Path $directory | Out-Null
     }
 
-    $exists = (Test-Path $fullPath) -and (Select-String -Path $fullPath -Pattern "^## \[$Id\] " -Quiet)
+    $exists = (Test-Path $fullPath) -and (Select-String -Path $fullPath -Pattern "^## \[$([regex]::Escape($Id))\] " -Quiet)
 
     if ($exists) {
-        $pattern = "(?ms)^## \[$Id\] .*?^---\r?\n(?:\r?\n)?(?=^## \[|\z)"
+        $pattern = "(?ms)^## \[$([regex]::Escape($Id))\] .*?^---\r?\n(?:\r?\n)?(?=^## \[|\z)"
         # Scriptblock avoids "$" being read as a replacement token
         $updated = [regex]::Replace((Get-Content $fullPath -Raw), $pattern, { $Entry })
         [IO.File]::WriteAllText($fullPath, $updated, $utf8NoBom)

@@ -4,7 +4,8 @@ Rules referenced by more than one skill. Change them here only.
 
 ## Azure DevOps auth
 - PAT comes from env var `AZDO_PAT`. If unset, ask the user to run `$env:AZDO_PAT = "<pat>"`.
-- Never ask for the PAT in chat, echo it, or write it to any file.
+- Always use the PAT from `AZDO_PAT` for every Azure DevOps request; never accept or hardcode one elsewhere.
+- Never ask for the PAT in chat, print/echo it (e.g. `echo $env:AZDO_PAT`), log it, include it in command output, URLs, or error text, or write it to any file. To check it is set, test without printing: `if ($env:AZDO_PAT) { ... }`.
 - Scripts use `shared/azure-devops.psm1`; it maps 401/203 to "PAT invalid, expired, or lacks scope" and 404 to "check org/project/id".
 
 ## Test files
@@ -13,6 +14,7 @@ Rules referenced by more than one skill. Change them here only.
 - If a failure is a real source bug, report it; do not fix the source.
 - Never delete, skip, or loosen assertions to make a test pass.
 - Mock APIs and the database; never hit a real SQL Server.
+- Check `package.json` scripts first; the commands below are defaults.
 - Focused run: `npx jest <file> -t "<name>"` / `dotnet test --filter "FullyQualifiedName~<Name>"`.
 - Full run: `npm run testCI` / `dotnet test`.
 

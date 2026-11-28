@@ -18,14 +18,14 @@ Follow the **Test files** rules in `../shared/conventions.md`.
 2. Search for an existing test covering the case. If found, stop and report its `file-name:line`.
 3. Add to the nearest existing test file, matching its style, mocks, and helpers. Create a new file only if none exists.
 4. Cover happy path, edge cases, and errors for the target behavior only.
-5. Run the focused test, then the full suite. Fix failures in test code only.
+5. Run the focused test, then the full suite. Fix failures in test code only. If the full suite has unrelated failures, stop and report them; do not fix them.
 
 ### Fix steps
 1. Run the failing test focused and read the error.
-2. Fix stale expectations, mocks, selectors, or setup in the test file. Re-run until it passes.
+2. If the cause is a source bug, stop and report `Test Fail: source bug in <file-name:line>`. Otherwise fix stale expectations, mocks, selectors, or setup in the test file. Re-run until it passes.
 3. Run the full suite and confirm all tests pass.
 
 ## Output
 Reply with only one line:
 - Write: `Test Added: <file-name:line>`, `Test Exists: <file-name:line>`, or `Test Fail: <short reason>`
-- Fix: `Test Pass!!` or `Test Fail: <short reason>` (including when the cause is a source bug)
+- Fix: `Test Pass` or `Test Fail: <short reason>` (including when the cause is a source bug)
