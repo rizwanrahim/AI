@@ -1,4 +1,4 @@
-﻿---
+---
 name: azure-devops
 description: Fetches an Azure DevOps story or bug (id, title, description, acceptance criteria or repro steps) and saves it to a Markdown file the user provides. Use when the user gives a work item ID or URL and asks to fetch, export, or save it.
 ---
@@ -16,7 +16,7 @@ Follow the **Azure DevOps auth** rules in `../shared/conventions.md` (PAT scope:
    ```powershell
    .\get-azure-workitem.ps1 -Org <org> -Project <project> -Id <id> -OutFile <path-to-md>
    ```
-2. Reply with exactly one line and stop: `Saved! [<id>] <title> -> <file path>`.
+2. Reply with the script's one-line output (`Saved! [<id>] <title> -> <file path>`) and stop.
 
 ## Script behavior (do not reimplement)
 - Appends new items; replaces the section if the Id already exists.

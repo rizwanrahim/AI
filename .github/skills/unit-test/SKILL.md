@@ -27,5 +27,5 @@ Follow the **Test files** rules in `../shared/conventions.md`.
 
 ## Output
 Reply with only one line:
-- Write: `Test Added: <file-name:line>` or `Test Fail: <short reason>`
+- Write: `Test Added: <file-name:line>`, `Test Exists: <file-name:line>`, or `Test Fail: <short reason>`
 - Fix: `Test Pass!!` or `Test Fail: <short reason>` (including when the cause is a source bug)

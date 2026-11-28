@@ -49,16 +49,19 @@ $(ConvertTo-Md $body)
 
 "@
 
-$dir = Split-Path $OutFile -Parent
+# .NET file APIs resolve relative paths against the process directory, not the PowerShell location.
+$full = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutFile)
+$utf8 = New-Object Text.UTF8Encoding($false)
+$dir = Split-Path $full -Parent
 if ($dir -and -not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir | Out-Null }
 
 if ((Test-Path $OutFile) -and (Select-String -Path $OutFile -Pattern "^## \[$Id\] " -Quiet)) {
   $raw = Get-Content $OutFile -Raw
-  $raw = [regex]::Replace($raw, "(?ms)^## \[$Id\] .*?^---\r?\n\r?\n?", { $entry })
-  Set-Content -Path $OutFile -Value $raw -Encoding UTF8
+  $raw = [regex]::Replace($raw, "(?ms)^## \[$Id\] .*?^---\r?\n(?:\r?\n)?(?=^## \[|\z)", { $entry })
+  [IO.File]::WriteAllText($full, $raw, $utf8)
 } else {
-  Add-Content -Path $OutFile -Value $entry -Encoding UTF8
+  [IO.File]::AppendAllText($full, $entry, $utf8)
 }
 
-Write-Output "Saved [$Id] $($f.'System.Title') to $OutFile"
+Write-Output "Saved! [$Id] $($f.'System.Title') -> $OutFile"
 

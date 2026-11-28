@@ -19,7 +19,7 @@ Uses `../shared/conventions.md` (**Azure DevOps auth**, **File references**).
 ## Workflow (per comment)
 1. Read the full thread and the code it points to, including callers and middleware.
 2. Decide if it is valid. Change code only for a real bug, security risk, performance issue, broken requirement, or an explicit reviewer request.
-3. If a change is needed, make a focused fix touching only what was asked; run the smallest relevant build/test.
+3. If a change is needed, make a focused fix touching only what was asked; run the smallest relevant build only. Run tests only if the reviewer asked for one (step 4).
 4. If a test is requested, use the `unit-test` skill (`../unit-test/SKILL.md`).
 5. If no change is needed, edit nothing.
 6. Output the reply.
