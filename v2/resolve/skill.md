@@ -9,6 +9,23 @@ For each reviewer comment, decide whether a change is needed, make the fix if so
 
 `<prefix>: <what was done or why no change is needed>`
 
+## Input modes
+
+- **Screenshot:** read the comment(s) from the image and go straight to the Workflow.
+- **Azure DevOps PR URL** (`https://dev.azure.com/{org}/{project}/_git/{repo}/pullrequest/{id}`): run the fetch step below, then **stop and wait**. Do not read code, edit files, or reply to comments until the user says "resolve them" (or similar). Only then start the Workflow for the listed comments.
+
+### Fetch step (URL only)
+
+1. Requires env var `AZDO_PAT` (scope: Code – Read). If unset, ask the user to run `$env:AZDO_PAT = "<pat>"`. Never ask for the PAT in chat or write it to any file.
+2. Run (script lives next to this file):
+
+```powershell
+.\get-pr-comments.ps1 -Url <pr-url>
+```
+3. Show the active (unresolved) comments as a numbered list: thread id, `file:line`, author, and comment text, including replies. Skip system and deleted comments.
+4. End with one line: `Found <n> active comments. Say "resolve them" to start.` Then stop.
+5. On 401/203 tell the user the PAT is invalid, expired, or lacks scope. On 404 check the org, project, repo, and PR id.
+
 ## Workflow
 
 1. Read the comment and the code it points to. Check the whole thread for earlier replies.
