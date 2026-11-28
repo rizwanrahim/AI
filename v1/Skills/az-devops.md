@@ -7,13 +7,13 @@ description: Fetches an Azure DevOps work item by URL or ID using AZDO_PAT and s
 
 1. Get `id`, `org`, and `project` from the URL (or `.git/config`).
 2. If `AZDO_PAT` is unset, ask the user to set it.
-3. `GET https://dev.azure.com/{org}/{project}/_apis/wit/workitems/{id}?$expand=all&api-version=7.1`
+3. `GET https://dev.azure.com/{org}/{project}/_apis/wit/workitems/{id}?fields=System.WorkItemType,System.Title,System.Description,Microsoft.VSTS.TCM.ReproSteps,Microsoft.VSTS.Common.AcceptanceCriteria&api-version=7.1`
    Header: `Authorization: Basic base64(":" + AZDO_PAT)`
 4. Read `System.WorkItemType`, `System.Title`, `System.Description`, plus:
    - Bug: `Microsoft.VSTS.TCM.ReproSteps`
    - Other: `Microsoft.VSTS.Common.AcceptanceCriteria`
 5. Convert HTML to Markdown. Use `_None provided._` for empty fields.
-6. Save to `<workspace-root>/Project file/DevOps/work-item-{id}.md` with sections: Metadata, Description, Acceptance Criteria or Repro Steps.
+6. Save to `<workspace-root>/Project file/DevOps/work-item-{id}.md` with only: Id, Title, Description, Acceptance Criteria or Repro Steps.
 
 Gotchas:
 - The colon comes before the PAT when encoding.

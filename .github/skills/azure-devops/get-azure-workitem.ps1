@@ -63,13 +63,6 @@ function New-MarkdownEntry {
     @"
 ## [$Id] $($Fields.'System.Title')
 
-- **Type:** $type
-- **Id:** $Id
-- **State:** $($Fields.'System.State')
-- **Area:** $($Fields.'System.AreaPath')
-- **Iteration:** $($Fields.'System.IterationPath')
-- **Tags:** $($Fields.'System.Tags')
-
 ### Description
 $(ConvertTo-MarkdownText $Fields.'System.Description')
 
@@ -113,7 +106,7 @@ function Save-MarkdownEntry {
     }
 }
 
-$url = "https://dev.azure.com/$([uri]::EscapeDataString($Org))/$([uri]::EscapeDataString($Project))/_apis/wit/workitems/${Id}?api-version=7.1"
+$url = "https://dev.azure.com/$([uri]::EscapeDataString($Org))/$([uri]::EscapeDataString($Project))/_apis/wit/workitems/${Id}?fields=System.WorkItemType,System.Title,System.Description,Microsoft.VSTS.TCM.ReproSteps,Microsoft.VSTS.Common.AcceptanceCriteria&api-version=7.1"
 $fields = (Invoke-AzDoApi -Url $url -NotFoundMessage "Work item $Id not found: check org, project, and Id.").fields
 
 Save-MarkdownEntry -Path $OutFile -Entry (New-MarkdownEntry -Fields $fields)
