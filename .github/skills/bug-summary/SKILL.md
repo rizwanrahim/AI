@@ -1,0 +1,24 @@
+---
+name: bug-summary
+description: Writes two detailed messages for a fixed bug, Root cause and Nature of the fix, from the diff. Use when asked to summarize, explain, or document a bug fix, its root cause, or what the fix does.
+---
+
+# Bug Summary
+
+Read the changes (`git diff`, staged or unstaged) and any bug context given. Output exactly these two sections and nothing else:
+
+**Root cause**
+<paragraph>
+
+**Nature of the fix**
+<paragraph>
+
+## Rules
+- Each section is one detailed paragraph, no bullets or code fences.
+- Root cause: what was wrong, where (file, function, or component), why it happened, and the condition that triggered the bug.
+- Nature of the fix: what changed and where, how it removes the root cause, and any behavior or side effect to be aware of.
+- In both sections, reference the code as `FileName.ext:line` in backticks (e.g. `spread.ts:42`), using the file name and line number from the diff. Root cause points to the faulty code; Nature of the fix points to the changed code.
+- Be specific; name real files, functions, and values from the diff. Never write "fixed the issue" or "updated the code".
+- Describe the cause, not the symptom; don't restate the bug title.
+- Plain wording a reviewer can paste into a PR or work item. No tests, ticket numbers, or commit-style prefixes unless asked.
+- If the cause isn't clear from the diff, ask instead of guessing.
