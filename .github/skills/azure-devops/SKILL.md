@@ -9,7 +9,7 @@ Follow the **Azure DevOps auth** rules in `../shared/conventions.md` (PAT scope:
 
 ## Inputs
 - Work item ID or URL `https://dev.azure.com/{org}/{project}/_workitems/edit/{id}`.
-- `org`/`project`: taken from the URL; if empty, the script fills them from the repo's Azure DevOps git remote (`dev.azure.com`, `ssh.dev.azure.com`, or `*.visualstudio.com`). Ask the user only if the script reports none found.
+- `org`/`project`: taken from the URL; if empty, the script fills them from the repo's Azure DevOps git remote (`dev.azure.com`, or `ssh.dev.azure.com`). Ask the user only if the script reports none found.
 - Output `.md` path. Ask if missing; never choose one yourself.
 
 ## Steps

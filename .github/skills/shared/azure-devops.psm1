@@ -80,8 +80,7 @@ function Get-AzDoRepoContext {
 
     foreach ($remote in $remotes) {
         if ($remote -match 'dev\.azure\.com/([^/]+)/([^/]+)/_git/' -or
-            $remote -match 'ssh\.dev\.azure\.com:v3/([^/]+)/([^/]+)/' -or
-            $remote -match '//([^/.@]+)\.visualstudio\.com/(?:DefaultCollection/)?([^/]+)/_git/') {
+            $remote -match 'ssh\.dev\.azure\.com:v3/([^/]+)/([^/]+)/') {
             return @{ Org = $Matches[1]; Project = [uri]::UnescapeDataString($Matches[2]) }
         }
     }
