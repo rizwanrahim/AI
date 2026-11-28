@@ -15,4 +15,5 @@ Read the matching skill before starting a task. Paths are relative to this file'
 - Do NOT run `git commit` or `git push` unless the user explicitly asks. Only suggest commit messages as text.
 - Keep changes minimal and scoped to the request.
 - Keep responses concise.
+- Reply in one line or a few words to save tokens. Give detailed explanations only when the user explicitly asks.
 
