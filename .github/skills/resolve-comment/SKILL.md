@@ -8,8 +8,16 @@ description: Replies to PR review comments with a short status-prefixed reply, f
 Uses `../shared/conventions.md` (**Azure DevOps auth**, **File references**).
 
 ## Input modes
-- **Screenshot:** read the comment(s) from the image, then go to Workflow.
-- **PR URL** `https://dev.azure.com/{org}/{project}/_git/{repo}/pullrequest/{id}`: run Fetch, then **stop and wait** until the user says "resolve them". Do not read code or edit before that.
+- **Screenshot:** read the comment(s) from the image, then go to Story Context.
+- **PR URL** `https://dev.azure.com/{org}/{project}/_git/{repo}/pullrequest/{id}`: run Fetch, then **stop and wait** until the user says "resolve them". Do not read code or edit before Story Context.
+- **Story context:** accept a work-item `.md` file or relevant story ID/acceptance criteria from chat. If no story or work-item context is provided, skip it and continue without calling Azure DevOps. If story context is supplied but only an ID/URL is provided, ask for an output `.md` path if needed, then use the `azure-devops` skill.
+
+## Story Context
+1. Read the supplied story Markdown or acceptance criteria before deciding whether a comment is valid.
+2. Use `!<id>` when the reply refers to a work-item requirement.
+3. If a comment contradicts the story, explain which requirement it conflicts with or ask for clarification.
+4. If a comment matches the story, cite the relevant requirement briefly in the reply where useful.
+5. Do not invent acceptance criteria or infer a work-item reference that was not supplied.
 
 ## Fetch (URL only, PAT scope: Code - Read)
 1. Run the script next to this file: `.\get-pr-comments.ps1 -Url <pr-url>`
@@ -28,6 +36,8 @@ Uses `../shared/conventions.md` (**Azure DevOps auth**, **File references**).
 `<Prefix>: <what changed and where, or the concrete reason nothing changed>`
 - One paragraph; no line breaks, lists, quotes, apologies, or filler. Prefixes are capitalised on purpose (unlike `git-message`).
 - Always include a `file-name:line` reference.
+- When story context is supplied, include `!<id>` and a short requirement summary where it materially explains the change or no-change decision.
+- Example: `Fixed: !12399 requires the Admin option to appear in the navigation bar, so it is now shown for admin users in nav.ts:58.`
 
 ## Prefixes
 - `Fixed:` real issue, code changed

@@ -26,5 +26,8 @@ Rules referenced by more than one skill. Change them here only.
 - Focused run: `npx jest <file> -t "<name>"` / `dotnet test --filter "FullyQualifiedName~<Name>"`.
 - Full run: `npm run testCI` / `dotnet test`.
 
-## File references
-- Write as `file-name:line` in backticks, e.g. `spread.ts:42`, using the line number after any edit.
+## File and work-item references
+- Code: write as `file-name:line` in backticks, e.g. `spread.ts:42`, using the line number after the edit.
+- Work items: write Azure DevOps work items as `!<id>`, e.g. `!12399`.
+- Markdown input: reference `.md` files by their workspace-relative path.
+- Apply these rules to plans, test reports, PR replies, and bug summaries.
