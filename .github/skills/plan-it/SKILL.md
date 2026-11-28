@@ -1,6 +1,6 @@
 ---
 name: plan-it
-description: Turns a story or bug (from chat, a markdown file, or an Azure DevOps ID) into an implementation plan with copy-paste-ready Before/After code per file, appended to the story's markdown file when one is given, otherwise shown in chat for approval. Use when asked to plan, scope, or break down a story, bug, or change.
+description: Turns a story or bug into an implementation plan with Before/After code per file. Use when asked to plan, scope, or break down a story, bug, or change.
 ---
 
 # Plan It
@@ -8,14 +8,21 @@ description: Turns a story or bug (from chat, a markdown file, or an Azure DevOp
 ## Steps
 1. **Get the input.** Use the chat text or the given `.md` file. For an Azure DevOps ID, ask the user for an output `.md` path, then use the `azure-devops` skill (auth rules in `../shared/conventions.md`) and treat that file as the input `.md`. Never invent details; if something blocking is missing, ask once using `ask_user` (if it is unavailable, ask in chat and wait).
 2. **Investigate minimally.** Find the closest existing example and follow its patterns. Open only files you will change or copy from, and re-read the exact lines you will quote in Before blocks. For bugs, locate the root cause before planning the fix.
-3. **Write the plan.**
-   - **Input was a `.md` file:** append the plan to that same file. Add a blank line, then the plan under a `## Plan` heading, and leave the existing content untouched. If a `## Plan` section already exists, replace only that section. Skip the plan's own `## Input` section, since the file is the input. Reply with one line only: `check the plan <filename.md>`.
-   - **Otherwise:** show the plan in chat in the format below, then wait for approval. Do not save a file unless asked.
+3. **Write the plan** using the format below, then deliver it as described in **Output**.
 4. **Never edit source code while planning.** After approval, implement exactly the plan. Do not run or write tests until the user confirms the change works.
 
-## Plan format
-The `## Input` section is chat-only; omit it when appending to a `.md` file.
+## Output
+**Input was a `.md` file:**
+- Append the plan under a `## Plan` heading after a blank line. Leave existing content untouched.
+- If `## Plan` already exists, replace only that section.
+- Omit the plan's `## Input` section (the file is the input).
+- Reply with one line only: `check the plan <filename.md>`.
 
+**Input was chat:**
+- Show the plan in chat, starting with `## Input`, then wait for approval.
+- Do not save a file unless asked.
+
+## Plan format
 ```
 # <Title>
 
@@ -48,7 +55,7 @@ Why: <one line>
 ```
 
 ## Rules
-- In chat, `## Input` comes first; in a `.md` file the existing content is the input and the plan starts at `## Plan`. One section per file, in the order changes should be applied.
+- One section per file, in the order changes should be applied.
 - Put Before/After code in fenced code blocks with a language tag so it is copy-paste ready.
 - Code must be complete: imports, registrations, and tests included. No `...` inside changed code.
 - Before blocks must match the source exactly; show only changed lines plus context, not whole files.
