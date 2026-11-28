@@ -1,13 +1,14 @@
 <#
 Saves an Azure DevOps story/bug to a Markdown file (replaces existing entry).
-Usage: .\get-azure-workitem.ps1 -Org myorg -Project myproject -Id 12345 -OutFile C:\notes\items.md
+Usage: .\get-azure-workitem.ps1 -Id 12345 -OutFile C:\notes\items.md   (Org/Project default to the repo's Azure DevOps git remote)
+   or: .\get-azure-workitem.ps1 -Org myorg -Project myproject -Id 12345 -OutFile C:\notes\items.md
    or: .\get-azure-workitem.ps1 -Url https://dev.azure.com/myorg/myproject/_workitems/edit/12345 -OutFile C:\notes\items.md
 Auth: PAT from env var AZDO_PAT (never printed).
 #>
 [CmdletBinding(DefaultParameterSetName = 'Parts')]
 param(
-    [Parameter(Mandatory, ParameterSetName = 'Parts')][string]$Org,
-    [Parameter(Mandatory, ParameterSetName = 'Parts')][string]$Project,
+    [Parameter(ParameterSetName = 'Parts')][string]$Org,
+    [Parameter(ParameterSetName = 'Parts')][string]$Project,
     [Parameter(Mandatory, ParameterSetName = 'Parts')][int]$Id,
     [Parameter(Mandatory, ParameterSetName = 'Url')][string]$Url,
     [Parameter(Mandatory)][string]$OutFile
@@ -20,6 +21,13 @@ if ($PSCmdlet.ParameterSetName -eq 'Url') {
     $Org, $Project, $Id = $Matches[1], [uri]::UnescapeDataString($Matches[2]), [int]$Matches[3]
 }
 Import-Module (Join-Path $PSScriptRoot '..\shared\azure-devops.psm1') -Force
+
+if (-not $Org -or -not $Project) {
+    $context = Get-AzDoRepoContext
+    if (-not $context) { throw 'Org/Project not provided and no Azure DevOps git remote found. Pass -Org and -Project or -Url.' }
+    if (-not $Org) { $Org = $context.Org }
+    if (-not $Project) { $Project = $context.Project }
+}
 
 # Extra section per work item type
 $DetailsByType = @{

@@ -45,4 +45,18 @@ function Invoke-AzDoApi {
     $response
 }
 
-Export-ModuleMember -Function Get-AzDoHeaders, Invoke-AzDoApi
+# Finds org/project from the Azure DevOps remote of the git repo in the current directory
+function Get-AzDoRepoContext {
+    $remotes = @(git config --get-regexp '^remote\..*\.url$' 2>$null) | ForEach-Object { ($_ -split '\s+', 2)[1] }
+
+    foreach ($remote in $remotes) {
+        if ($remote -match 'dev\.azure\.com/([^/]+)/([^/]+)/_git/' -or
+            $remote -match 'ssh\.dev\.azure\.com:v3/([^/]+)/([^/]+)/' -or
+            $remote -match '//([^/.@]+)\.visualstudio\.com/(?:DefaultCollection/)?([^/]+)/_git/') {
+            return @{ Org = $Matches[1]; Project = [uri]::UnescapeDataString($Matches[2]) }
+        }
+    }
+    $null
+}
+
+Export-ModuleMember -Function Get-AzDoHeaders, Invoke-AzDoApi, Get-AzDoRepoContext
