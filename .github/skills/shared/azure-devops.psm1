@@ -1,73 +1,47 @@
-<#
-.SYNOPSIS
-Shared Azure DevOps helpers used by the skill scripts.
-
-.DESCRIPTION
-Authentication and HTTP error handling live here and nowhere else, so every
-script reports problems the same way.
-
-Requires the AZDO_PAT environment variable:
-    $env:AZDO_PAT = '<your personal access token>'
+﻿<#
+Shared Azure DevOps helpers. Requires: $env:AZDO_PAT = '<token>'
 #>
 
 $ErrorActionPreference = 'Stop'
 
-# Windows PowerShell 5.1 may default to TLS 1.0, which Azure DevOps rejects.
+# Azure DevOps rejects TLS 1.0, the PS 5.1 default
 [Net.ServicePointManager]::SecurityProtocol =
     [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-
 function Get-AzDoHeaders {
-    <# Builds the Authorization header for Azure DevOps requests. #>
-
     if (-not $env:AZDO_PAT) {
         throw 'AZDO_PAT is not set. Run: $env:AZDO_PAT = "<pat>"'
     }
 
-    # PAT auth is Basic auth with an EMPTY username, hence the leading colon.
-    $bytes   = [Text.Encoding]::ASCII.GetBytes(":$($env:AZDO_PAT)")
-    $encoded = [Convert]::ToBase64String($bytes)
-
+    # PAT auth is Basic auth with an empty username
+    $encoded = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes(":$($env:AZDO_PAT)"))
     @{ Authorization = "Basic $encoded" }
 }
 
-
 function Invoke-AzDoApi {
-    <#
-    .SYNOPSIS
-    Sends an authenticated GET request and turns common failures into clear messages.
-
-    .PARAMETER Url
-    Full API URL to request.
-
-    .PARAMETER NotFoundMessage
-    Message to show on HTTP 404. Pass something specific to the caller.
-    #>
     param(
         [Parameter(Mandatory)][string]$Url,
         [string]$NotFoundMessage = 'Resource not found: check org, project, and id.'
     )
 
-    $authFailedMessage = 'Authentication failed: PAT is invalid, expired, or lacks the required scope.'
+    $authFailed = 'Authentication failed: PAT is invalid, expired, or lacks the required scope.'
 
     try {
         $response = Invoke-RestMethod -Uri $Url -Headers (Get-AzDoHeaders) -Method Get
     }
     catch {
-        $statusCode = $null
-        if ($_.Exception.Response) { $statusCode = [int]$_.Exception.Response.StatusCode }
+        $status = $null
+        if ($_.Exception.Response) { $status = [int]$_.Exception.Response.StatusCode }
 
-        if ($statusCode -in 401, 203) { throw $authFailedMessage }
-        if ($statusCode -eq 404)      { throw $NotFoundMessage }
-        throw   # Anything else: pass the original error through untouched.
+        if ($status -in 401, 203) { throw $authFailed }
+        if ($status -eq 404)      { throw $NotFoundMessage }
+        throw
     }
 
-    # A bad PAT can return 203 with an HTML sign-in page instead of JSON.
-    # That does not throw, so detect it by the response being a string.
-    if ($response -is [string]) { throw $authFailedMessage }
+    # A bad PAT can return an HTML sign-in page instead of JSON
+    if ($response -is [string]) { throw $authFailed }
 
     $response
 }
-
 
 Export-ModuleMember -Function Get-AzDoHeaders, Invoke-AzDoApi

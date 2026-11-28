@@ -1,14 +1,7 @@
-<#
-.SYNOPSIS
-Lists active and pending (unresolved) comment threads on an Azure DevOps pull request.
-
-.PARAMETER Url
-Pull request URL. Both formats are supported:
-    https://dev.azure.com/{org}/{project}/_git/{repo}/pullrequest/{id}
-    https://{org}.visualstudio.com/{project}/_git/{repo}/pullrequest/{id}
-
-.EXAMPLE
-.\get-pr-comments.ps1 -Url https://dev.azure.com/myorg/myproject/_git/myrepo/pullrequest/42
+﻿<#
+Lists active/pending comment threads on an Azure DevOps pull request.
+Usage: .\get-pr-comments.ps1 -Url https://dev.azure.com/myorg/myproject/_git/myrepo/pullrequest/42
+Also supports https://{org}.visualstudio.com/{project}/_git/{repo}/pullrequest/{id}
 #>
 param(
     [Parameter(Mandatory)][string]$Url
@@ -17,94 +10,43 @@ param(
 $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot '..\shared\azure-devops.psm1') -Force
 
-# Only threads with one of these statuses are shown.
-$UnresolvedStatuses = 'active', 'pending'
-
-
-# ---------------------------------------------------------------- Helpers ---
-
-function Get-PullRequestInfo {
-    <# Splits a PR URL into base URL, project, repository and PR id. #>
-    param([string]$PrUrl)
-
-    $modernPattern = 'dev\.azure\.com/([^/]+)/([^/]+)/_git/([^/]+)/pullrequest/(\d+)'
-    $legacyPattern = '//([^/.]+)\.visualstudio\.com/([^/]+)/_git/([^/]+)/pullrequest/(\d+)'
-
-    if ($PrUrl -match $modernPattern) {
-        $baseUrl = "https://dev.azure.com/$($Matches[1])"
-    }
-    elseif ($PrUrl -match $legacyPattern) {
-        $baseUrl = "https://$($Matches[1]).visualstudio.com"
-    }
-    else {
-        throw "Unsupported PR URL: $PrUrl"
-    }
-
-    [pscustomobject]@{
-        BaseUrl     = $baseUrl
-        Project     = $Matches[2]
-        Repository  = $Matches[3]
-        PullRequest = $Matches[4]
-    }
+if ($Url -match 'dev\.azure\.com/([^/]+)/([^/]+)/_git/([^/]+)/pullrequest/(\d+)') {
+    $baseUrl = "https://dev.azure.com/$($Matches[1])"
 }
-
-function Get-ThreadLocation {
-    <# Returns the file path and line number a thread is attached to. #>
-    param($Thread)
-
-    $context = $Thread.threadContext
-    if (-not $context) {
-        return [pscustomobject]@{ FilePath = '(general)'; Line = '' }
-    }
-
-    # Prefer the line in the updated file; fall back to the original file.
-    $line = ''
-    if     ($context.rightFileStart) { $line = $context.rightFileStart.line }
-    elseif ($context.leftFileStart)  { $line = $context.leftFileStart.line }
-
-    [pscustomobject]@{ FilePath = $context.filePath; Line = $line }
+elseif ($Url -match '//([^/.]+)\.visualstudio\.com/([^/]+)/_git/([^/]+)/pullrequest/(\d+)') {
+    $baseUrl = "https://$($Matches[1]).visualstudio.com"
 }
-
-function Get-VisibleComments {
-    <# Returns real user comments, skipping system messages and deleted ones. #>
-    param($Thread)
-
-    @($Thread.comments | Where-Object { $_.commentType -ne 'system' -and -not $_.isDeleted })
+else {
+    throw "Unsupported PR URL: $Url"
 }
+$project, $repo, $prId = $Matches[2], $Matches[3], $Matches[4]
 
-function Write-Thread {
-    <# Prints one thread: a header line, then each comment indented. #>
-    param($Number, $Thread, $Comments)
-
-    $location = Get-ThreadLocation $Thread
-    Write-Output "[$Number] thread $($Thread.id) | $($location.FilePath):$($location.Line)"
-
-    foreach ($comment in $Comments) {
-        $text = ($comment.content -replace '\s+', ' ').Trim()   # Flatten to a single line.
-        Write-Output "    $($comment.author.displayName): $text"
-    }
-}
-
-
-# ------------------------------------------------------------------- Main ---
-
-$pr = Get-PullRequestInfo $Url
-
-$threadsUrl = "$($pr.BaseUrl)/$($pr.Project)/_apis/git/repositories/$($pr.Repository)" +
-              "/pullRequests/$($pr.PullRequest)/threads?api-version=7.1"
-
-$threads = (Invoke-AzDoApi -Url $threadsUrl `
-    -NotFoundMessage "PR $($pr.PullRequest) not found: check org, project, repo, and PR id.").value
+$threadsUrl = "$baseUrl/$project/_apis/git/repositories/$repo/pullRequests/$prId/threads?api-version=7.1"
+$threads = (Invoke-AzDoApi -Url $threadsUrl -NotFoundMessage "PR $prId not found: check org, project, repo, and PR id.").value
 
 $shown = 0
 foreach ($thread in $threads) {
-    if ($thread.isDeleted -or $thread.status -notin $UnresolvedStatuses) { continue }
+    if ($thread.isDeleted -or $thread.status -notin 'active', 'pending') { continue }
 
-    $comments = Get-VisibleComments $thread
+    # Skip system and deleted comments
+    $comments = @($thread.comments | Where-Object { $_.commentType -ne 'system' -and -not $_.isDeleted })
     if ($comments.Count -eq 0) { continue }
 
+    # Prefer the updated file's line, fall back to the original
+    $file, $line = '(general)', ''
+    $context = $thread.threadContext
+    if ($context) {
+        $file = $context.filePath
+        if     ($context.rightFileStart) { $line = $context.rightFileStart.line }
+        elseif ($context.leftFileStart)  { $line = $context.leftFileStart.line }
+    }
+
     $shown++
-    Write-Thread -Number $shown -Thread $thread -Comments $comments
+    Write-Output "[$shown] thread $($thread.id) | ${file}:$line"
+    foreach ($comment in $comments) {
+        $text = ($comment.content -replace '\s+', ' ').Trim()
+        Write-Output "    $($comment.author.displayName): $text"
+    }
 }
 
 if ($shown -eq 0) { Write-Output 'No active comments.' }
