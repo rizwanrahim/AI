@@ -11,7 +11,8 @@ Apply only the PR's own commits to the current branch. Skip merge commits and un
 1. Get the PR number from the message or URL. Get its target branch `{base}` from the user (or `gh pr view {number} --json baseRefName -q .baseRefName` for GitHub PRs if `gh` is available); ask if still unknown. For Azure DevOps PRs (no `pull/{number}/head` ref), also get the PR source branch `{source}`.
 2. Run `git status --porcelain`. If not empty, stop and ask the user to commit or stash.
 3. Fetch: GitHub `git fetch origin {base} pull/{number}/head`; Azure DevOps `git fetch origin {base} {source}`. Either way the PR tip is `FETCH_HEAD`.
-4. List the PR's commits, oldest first, from the merge base (safe even if base was merged into the PR). PowerShell shown; adapt for other shells. If the clone is shallow (`git rev-parse --is-shallow-repository`), run `git fetch --unshallow` first: `$mb = git merge-base origin/{base} FETCH_HEAD` then `git log --no-merges --reverse --format=%H "$mb..FETCH_HEAD"`. Keep this SHA list as the PR's file/commit reference.
+4. List the PR's commits, oldest first, from the merge base (safe even if base was merged into the PR). If the clone is shallow (`git rev-parse --is-shallow-repository` prints `true`), run `git fetch --unshallow` first. Commands are PowerShell; adapt for other shells:
+   `$mb = git merge-base origin/{base} FETCH_HEAD` then `git log --no-merges --reverse --format=%H "$mb..FETCH_HEAD"`
 5. Run `$start = git rev-parse HEAD`, then apply: `git cherry-pick -x {sha1} {sha2} ...` (`-x` records the source commit). A commit that is already applied or becomes empty: `git cherry-pick --skip` and mention it.
 6. No commits listed in step 4 (squash or rebase merge): find the merged commit on `origin/{base}` (`git log origin/{base} --grep "#{number}" -n 5 --format="%H %s"`), confirm with the user if ambiguous, and cherry-pick it.
 7. Reply in one line: applied short SHAs, or the conflict state.
