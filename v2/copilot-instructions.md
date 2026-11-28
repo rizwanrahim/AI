@@ -1,19 +1,19 @@
-﻿# Copilot Instructions
+# Copilot Instructions
 
 ## Skills
-Read the matching skill before starting a task. Paths are relative to this file's folder.
+Read the matching skill before starting a task. Paths are relative to this file.
 
 | Skill | Purpose | Path |
 |---|---|---|
-| azure-devops | Fetch/save a work item | `./azure-devops/skill.md` |
-| fix-test | Fix failing tests | `./fix-test/skill.md` |
-| git-message | Write a commit message | `./git-message/skill.md` |
-| resolve | Reply to PR review comments | `./resolve/skill.md` |
+| azure-devops | Fetch and save a work item | `./azure-devops/SKILL.md` |
+| unit-test | Write or fix unit tests | `./unit-test/SKILL.md` |
+| resolve | Reply to PR review comments | `./resolve/SKILL.md` |
+| git-message | Write a commit message | `./git-message/SKILL.md` |
+
+Shared rules used by several skills live in `./shared/conventions.md`; shared script code lives in `./shared/azure-devops.psm1`.
 
 ## Rules
-- Do NOT run, add, modify, update, edit, or delete any test case unless the user explicitly asks.
-- Do NOT run `git commit` or `git push` unless the user explicitly asks. Only suggest commit messages as text.
+- Do NOT run, add, modify, or delete tests unless the user asks or a skill above requires it.
+- Do NOT run `git commit` or `git push` unless the user asks. Only suggest commit messages as text.
 - Keep changes minimal and scoped to the request.
-- Keep responses concise.
-- Reply in one line or a few words to save tokens. Give detailed explanations only when the user explicitly asks.
-
+- Reply in one line or a few words. Explain in detail only when asked.

@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
 Fetches an Azure DevOps story/bug and stores it in a Markdown file.
 .EXAMPLE
@@ -24,18 +24,10 @@ function ConvertTo-Md([string]$html) {
   $t.Trim()
 }
 
-if (-not $env:AZDO_PAT) { throw "AZDO_PAT is not set." }
-$headers = @{ Authorization = "Basic " + [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes(":$($env:AZDO_PAT)")) }
-$url = "https://dev.azure.com/$Org/$([uri]::EscapeDataString($Project))/_apis/wit/workitems/${Id}?api-version=7.1"
+Import-Module (Join-Path $PSScriptRoot '..\shared\azure-devops.psm1') -Force
 
-try {
-  $f = (Invoke-RestMethod -Uri $url -Headers $headers -Method Get).fields
-} catch {
-  $code = $_.Exception.Response.StatusCode.value__
-  if ($code -in 401, 203) { throw "Authentication failed: PAT is invalid, expired, or lacks Work Items (Read) scope." }
-  if ($code -eq 404) { throw "Work item $Id not found: check org, project, and Id." }
-  throw
-}
+$url = "https://dev.azure.com/$Org/$([uri]::EscapeDataString($Project))/_apis/wit/workitems/${Id}?api-version=7.1"
+$f = (Invoke-AzDoApi -Url $url -NotFoundMessage "Work item $Id not found: check org, project, and Id.").fields
 
 $type = $f.'System.WorkItemType'
 if ($type -eq 'Bug') { $label = 'Repro Steps';         $body = $f.'Microsoft.VSTS.TCM.ReproSteps' }
