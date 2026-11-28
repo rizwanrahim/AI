@@ -1,5 +1,5 @@
 ---
-name: resolve
+name: resolve-comment
 description: Replies to PR review comments with a one-paragraph, status-prefixed reply, fixing the code first when a change is needed. Use when asked to resolve, address, or reply to PR review comments (screenshot or Azure DevOps PR URL).
 ---
 
