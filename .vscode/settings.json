@@ -1,6 +1,6 @@
-﻿{
+{
   "github.copilot.chat.commitMessageGeneration.instructions": [
-    { "file": "v2/git-message/SKILL.md" }
+    { "file": ".github/skills/git-message/SKILL.md" }
   ]
 }
 
