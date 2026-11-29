@@ -8,7 +8,7 @@ description: Replies to PR review comments with a short status-prefixed reply, f
 Uses `../shared/conventions.md` (**File references**).
 
 ## Input
-The review comment(s) already in chat (from the `fetch-pr-comments` output, pasted text, or a screenshot). This skill never calls Azure DevOps: for a PR URL, use `fetch-pr-comments` first; for a story ID/URL, use `azure-devops` first.
+The review comment(s) already in chat (pasted text or a screenshot).
 Optional story context: a work-item `.md` file or acceptance criteria in chat. If none is supplied, skip Story Context.
 
 ## Story Context

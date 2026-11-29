@@ -6,7 +6,7 @@ description: Turns a story or bug into an implementation plan with Before/After 
 # Plan It
 
 ## Steps
-1. **Get the input.** Use the chat text or the given `.md` file. For an Azure DevOps ID, ask the user for an output `.md` path, then use the `azure-devops` skill (auth rules in `../shared/conventions.md`) and treat that file as the input `.md`. Never invent details; if something blocking is missing, ask once using `ask_user` (if it is unavailable, ask in chat and wait).
+1. **Get the input.** Use the chat text or the given `.md` file. Never invent details; if something blocking is missing, ask once using `ask_user` (if it is unavailable, ask in chat and wait).
 2. **Investigate minimally.** Find the closest existing example and follow its patterns. Open only files you will change or copy from, and re-read the exact lines you will quote in Before blocks. For bugs, locate the root cause before planning the fix.
 3. **Write the plan** using the format below, then deliver it as described in **Output**.
 4. **Never edit source code while planning.** After approval, implement exactly the plan. Do not run or write tests until the user confirms the change works.
