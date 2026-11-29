@@ -20,7 +20,7 @@ if ($PSCmdlet.ParameterSetName -eq 'Url') {
     if ($Url -notmatch 'dev\.azure\.com/([^/]+)/([^/]+)/_workitems/edit/(\d+)') { throw "Unsupported work item URL: $Url" }
     $Org, $Project, $Id = $Matches[1], [uri]::UnescapeDataString($Matches[2]), [int]$Matches[3]
 }
-Import-Module (Join-Path $PSScriptRoot '..\shared\azure-devops.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot 'azure-devops.psm1') -Force
 
 if (-not $Org -or -not $Project) {
     $context = Get-AzDoRepoContext

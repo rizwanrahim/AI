@@ -1,11 +1,6 @@
----
-name: fetch-azure-workitem
-description: Fetches an Azure DevOps story or bug (id, title, description, acceptance criteria or repro steps) and saves it to a Markdown file the user provides. Use when the user gives a work item ID or URL and asks to fetch, export, or save it.
----
-
 # Azure DevOps Work Item
 
-Follow the **Azure DevOps auth** rules in `../shared/conventions.md` (PAT scope: Work Items - Read).
+Follow the **Auth** rules in `SKILL.md` (PAT scope: Work Items - Read).
 
 ## Inputs
 - Work item ID or URL `https://dev.azure.com/{org}/{project}/_workitems/edit/{id}`.

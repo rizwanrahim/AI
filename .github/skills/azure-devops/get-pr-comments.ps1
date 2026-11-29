@@ -7,7 +7,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-Import-Module (Join-Path $PSScriptRoot '..\shared\azure-devops.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot 'azure-devops.psm1') -Force
 
 if ($Url -notmatch 'dev\.azure\.com/([^/]+)/([^/]+)/_git/([^/]+)/pullrequest/(\d+)') { throw "Unsupported PR URL: $Url" }
 $org, $project, $repo, $prId = $Matches[1], $Matches[2], $Matches[3], $Matches[4]

@@ -1,11 +1,6 @@
----
-name: fetch-azure-devops-pr
-description: Lists active comment threads of an Azure DevOps pull request from its URL. Use when the user gives a PR URL and asks to fetch, list, or show its review comments.
----
-
 # Fetch PR Comments
 
-Uses `../shared/conventions.md` (**Azure DevOps auth**, **File references**). PAT scope: Code - Read.
+Follow the **Auth** rules in `SKILL.md` (PAT scope: Code - Read) and **File references** in `../shared/conventions.md`.
 
 ## Input
 PR URL `https://dev.azure.com/{org}/{project}/_git/{repo}/pullrequest/{id}`.

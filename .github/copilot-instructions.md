@@ -1,9 +1,9 @@
 # Copilot Instructions
 
 ## Skills
-Read the matching skill before starting a task. Each skill lives in `./skills/<name>/SKILL.md` (paths relative to this file); its front-matter `description` says when to use it. Available: `fetch-azure-workitem`, `unit-test`, `fetch-azure-devops-pr`, `resolve-comment`, `plan-it`, `git-message`, `bug-summary`, `apply-pr`, `project-conventions`.
+Read the matching skill before starting a task. Each skill lives in `./skills/<name>/SKILL.md` (paths relative to this file); its front-matter `description` says when to use it. Available: `azure-devops`, `unit-test`, `resolve-comment`, `plan-it`, `git-message`, `bug-summary`, `apply-pr`, `project-conventions`.
 
-Shared rules live in `./skills/shared/conventions.md`; shared script code lives in `./skills/shared/azure-devops.psm1`. Scripts are PowerShell (Windows PowerShell 5.1 or 7).
+Shared rules live in `./skills/shared/conventions.md`; Azure DevOps script code lives in `./skills/azure-devops/azure-devops.psm1`. Scripts are PowerShell (Windows PowerShell 5.1 or 7).
 
 ## Rules
 - Before changing code, inspect nearby examples and follow the project's existing structure, naming, formatting, and patterns for the relevant React, ASP.NET Web API, and SQL/DACPAC components. Do not invent conventions; call out conflicts or necessary deviations.
@@ -15,4 +15,4 @@ Shared rules live in `./skills/shared/conventions.md`; shared script code lives 
 - Do NOT stage by any means (`git add`, `git mv`, `git rm`, etc.), and do NOT run `git commit` or `git push`, unless the user asks (only exception: `git add` on resolved files during an `apply-pr` conflict). Use plain file moves/deletes instead. Only suggest commit messages as text.
 - Keep changes minimal and scoped to the request.
 - Reply in one line or a few words, unless a skill specifies another output format (e.g. `bug-summary` two sections, `plan-it` plan shown in chat, `resolve-comment` reply text). Explain in detail only when asked.
-- Azure DevOps access always uses the PAT in env var `AZDO_PAT`. Never print, echo, log, or write it anywhere (see `./skills/shared/conventions.md`).
+- Azure DevOps access always uses the PAT in env var `AZDO_PAT`. Never print, echo, log, or write it anywhere (see `./skills/azure-devops/SKILL.md`).
