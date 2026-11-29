@@ -1,5 +1,5 @@
 <#
-Lists active comment threads on an Azure DevOps pull request (pending threads are also shown).
+Lists active comment threads on an Azure DevOps pull request (pending threads are also shown), one line per comment: <user>: <filename> - <comment>.
 Usage: .\get-pr-comments.ps1 -Url https://dev.azure.com/myorg/myproject/_git/myrepo/pullrequest/42
 #>
 param(
@@ -23,21 +23,13 @@ foreach ($thread in $threads) {
     $comments = @($thread.comments | Where-Object { $_.commentType -ne 'system' -and -not $_.isDeleted })
     if ($comments.Count -eq 0) { continue }
 
-    # Prefer the updated file's line, fall back to the original
-    $file, $line = '(general)', ''
-    $context = $thread.threadContext
-    if ($context) {
-        $file = $context.filePath
-        $start = if ($context.rightFileStart) { $context.rightFileStart.line } elseif ($context.leftFileStart) { $context.leftFileStart.line }
-        $end   = if ($context.rightFileEnd)   { $context.rightFileEnd.line }   elseif ($context.leftFileEnd)   { $context.leftFileEnd.line }
-        $line = if ($end -and $end -ne $start) { "$start-$end" } else { "$start" }
-    }
+    $file = '(general)'
+    if ($thread.threadContext -and $thread.threadContext.filePath) { $file = Split-Path $thread.threadContext.filePath -Leaf }
 
     $shown++
-    Write-Output "[$shown] thread $($thread.id) | ${file}:$line"
     foreach ($comment in $comments) {
         $text = ($comment.content -replace '\s+', ' ').Trim()
-        Write-Output "    $($comment.author.displayName): $text"
+        Write-Output "$($comment.author.displayName): $file - $text"
     }
 }
 

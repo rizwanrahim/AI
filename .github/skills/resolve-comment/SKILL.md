@@ -5,12 +5,11 @@ description: Replies to PR review comments with a short status-prefixed reply, f
 
 # Resolve PR Review Comment
 
-Uses `../shared/conventions.md` (**Azure DevOps auth**, **File references**).
+Uses `../shared/conventions.md` (**File references**).
 
-## Input modes
-- **Screenshot:** read the comment(s) from the image, then go to Story Context.
-- **PR URL** `https://dev.azure.com/{org}/{project}/_git/{repo}/pullrequest/{id}`: run Fetch, then **stop and wait** until the user says "resolve them". Do not read code or edit before Story Context.
-- **Story context:** accept a work-item `.md` file or relevant story ID/acceptance criteria from chat. If no story or work-item context is provided, skip it and continue without calling Azure DevOps. If story context is supplied but only an ID/URL is provided, ask for an output `.md` path if needed, then use the `azure-devops` skill.
+## Input
+The review comment(s) already in chat (from the `fetch-pr-comments` output, pasted text, or a screenshot). This skill never calls Azure DevOps: for a PR URL, use `fetch-pr-comments` first; for a story ID/URL, use `azure-devops` first.
+Optional story context: a work-item `.md` file or acceptance criteria in chat. If none is supplied, skip Story Context.
 
 ## Story Context
 1. Read the supplied story Markdown or acceptance criteria before deciding whether a comment is valid.
@@ -18,11 +17,6 @@ Uses `../shared/conventions.md` (**Azure DevOps auth**, **File references**).
 3. If a comment contradicts the story, explain which requirement it conflicts with or ask for clarification.
 4. If a comment matches the story, cite the relevant requirement briefly in the reply where useful.
 5. Do not invent acceptance criteria or infer a work-item reference that was not supplied.
-
-## Fetch (URL only, PAT scope: Code - Read)
-1. Run the script next to this file: `.\get-pr-comments.ps1 -Url <pr-url>`
-2. Show its numbered output as is (thread id, `file:line`, author, text).
-3. End with: `Found <n> active comments. Say "resolve them" to start.` Then stop.
 
 ## Workflow (per comment)
 1. Read the full thread and the code it points to, including callers and middleware.

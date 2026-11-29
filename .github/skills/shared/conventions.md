@@ -12,7 +12,7 @@ Rules referenced by more than one skill. Change them here only.
 | Skill | Scope |
 |---|---|
 | azure-devops | Work Items - Read |
-| resolve-comment | Code - Read |
+| fetch-pr-comments | Code - Read |
 
 ## Test files
 - React: `*.test.tsx`, `*.test.ts`, `*.spec.tsx`. C#: `*Tests.cs` in test projects.
