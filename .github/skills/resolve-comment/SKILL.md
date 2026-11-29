@@ -12,50 +12,32 @@ The review comment(s) already in chat (pasted text or a screenshot).
 Optional story context: a work-item `.md` file or acceptance criteria in chat. If none is supplied, skip Story Context.
 
 ## Story Context
-1. Read the supplied story Markdown or acceptance criteria before deciding whether a comment is valid.
-2. Use `!<id>` when the reply refers to a work-item requirement.
-3. If a comment contradicts the story, explain which requirement it conflicts with or ask for clarification.
-4. If a comment matches the story, cite the relevant requirement briefly in the reply where useful.
-5. Do not invent acceptance criteria or infer a work-item reference that was not supplied.
+- Read the supplied story before judging a comment. Cite requirements as `!<id>`; if a comment contradicts one, say which, or ask.
+- Never invent acceptance criteria or a work-item reference that was not supplied.
 
 ## Workflow (per comment)
 1. Read the full thread and the code it points to, including callers and middleware.
 2. Decide if it is valid. Change code only for a real bug, security risk, performance issue, broken requirement, or an explicit reviewer request. If the comment comes from a code critic (automated or critic-style reviewer, not a human teammate's explicit request), avoid changing code unless it is really required; otherwise reply `False positive:` with the reason.
-3. If a change is needed, make a focused fix touching only what was asked; run the smallest relevant build only. Run tests only if the reviewer asked for one (step 4).
-4. If a test is requested, use the `unit-test` skill (`../unit-test/SKILL.md`).
-5. If no change is needed, edit nothing.
-6. Output the reply as text for the user to paste into the PR. Never post it to the PR yourself.
+3. If a change is needed, make a focused fix touching only what was asked; run the smallest relevant build only. Only if the reviewer asked for a test, use the `unit-test` skill.
+4. If no change is needed, edit nothing.
+5. Output the reply as text for the user to paste into the PR. Never post it to the PR yourself.
 
 ## Reply format
 `<Prefix>: <what changed and where, or the concrete reason nothing changed>`
 - One paragraph; no line breaks, lists, quotes, apologies, or filler. Prefixes are capitalised on purpose (unlike `git-message`).
 - Always include a `file-name:line` reference.
 - When story context is supplied, include `!<id>` and a short requirement summary where it materially explains the change or no-change decision.
-- Example: `Fixed: !12399 requires the Admin option to appear in the navigation bar, so it is now shown for admin users in nav.ts:58.`
+- Example: `Fixed: !12399 requires the Admin option in the navigation bar, so it is now shown for admin users in nav.ts:58.`
+- Example: `False positive: the value is already validated by the caller in handler.ts:20, so a second check here would be redundant.`
 
 ## Prefixes
+Use only these; pick the first that fits.
 - `Fixed:` real issue, code changed
-- `Added:` new test, check, or comment added as requested
-- `Updated:` behavior, wording, or docs changed as suggested
+- `Added:` test, check, or comment added as requested
+- `Updated:` changed as suggested (behavior, wording, docs, rename, move, extract, revert)
 - `Removed:` code deleted as suggested
-- `Resolved:` the issue is already fixed by another change or a combined fix in this PR
-- `False positive:` the comment flags a problem that does not exist, with reason
-- `Already handled:` another layer, caller, or middleware already covers it
-- `Won't fix:` valid or preference-based, but deliberately not changing it (trade-off, low value, out of scope), with reason
-- `Renamed:` only naming changed
-- `Reverted:` earlier change undone as suggested
-- `Moved:` code relocated to another file or layer
-- `Extracted:` logic pulled into a helper or shared method
-- `Verified:` checked and confirmed it works (tests, build, or manual); no change needed
-- `Acknowledged:` noted as a nit or preference; no change needed
-
-Use only these prefixes; pick the first that fits and do not combine them.
-
-## Examples
-Fixed: added a null check before dereferencing the response in `client.ts:58`.
-
-False positive: the value is already validated by the caller in `handler.ts:20`, so a second check here would be redundant.
-
-Already handled: the retry limit in `client.ts:75` is enforced by the gateway middleware in `gateway.ts:30`.
-
-Won't fix: moving this to a shared helper touches `api.ts:12` and several other modules, so it is out of scope for this PR.
+- `Resolved:` already fixed by another change in this PR
+- `False positive:` flagged problem does not exist, with reason
+- `Already handled:` another layer, caller, or middleware covers it
+- `Won't fix:` valid or preference-based but deliberately not changed (trade-off, out of scope), with reason
+- `Acknowledged:` nit, preference, or verified-working; no change needed

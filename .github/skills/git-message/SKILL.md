@@ -20,17 +20,7 @@ Output exactly one line and nothing else (no quotes, no explanation, no code fen
 - Don't repeat the prefix as a verb (`add: x`, not `add: create x`).
 
 ## Prefixes
-- `add:` new files/features
-- `update:` changed behavior/content
-- `fix:` bug fix
-- `refactor:` no behavior change
-- `remove:` deletions
-- `docs:` docs only
-- `style:` formatting only
-- `test:` tests only
-- `chore:` config, deps, tooling
+`add`, `update`, `fix`, `refactor`, `remove`, `docs`, `style`, `test`, `chore` (config, deps, tooling).
 
-## Examples
-- right: `add: azure-devops work item fetch script and unit-test skill`
-- wrong: `add: create scripts for fetching Azure DevOps work items and handling test fixes` (repeats the prefix as a verb, not lowercase, over 72 characters, several changes)
-- `fix: null reference in auth middleware when token header is missing`
+## Example
+`fix: null reference in auth middleware when token header is missing`

@@ -1,18 +1,14 @@
 # Copilot Instructions
 
 ## Skills
-Read the matching skill before starting a task. Each skill lives in `./skills/<name>/SKILL.md` (paths relative to this file); its front-matter `description` says when to use it. Available: `azure-devops`, `unit-test`, `resolve-comment`, `plan-it`, `git-message`, `bug-summary`, `apply-pr`, `project-conventions`.
-
-Shared rules live in `./skills/conventions.md`; Azure DevOps script code lives in `./skills/azure-devops/azure-devops.psm1`. Scripts are PowerShell (Windows PowerShell 5.1 or 7).
+Skills live in `./skills/<name>/SKILL.md`; read the matching one first. Shared rules: `./skills/conventions.md`. Scripts are PowerShell (5.1 or 7).
 
 ## Rules
-- Before changing code, inspect nearby examples and follow the project's existing structure, naming, formatting, and patterns for the relevant React, ASP.NET Web API, and SQL/DACPAC components. Do not invent conventions; call out conflicts or necessary deviations.
-- Start every new task (story, bug, feature, or change request) with a plan, before touching code. Follow `./skills/plan-it/SKILL.md`. Skip the plan for simple questions, trivial edits (one file, no logic change, e.g. typo, rename, comment), and any task handled by a skill other than `plan-it`.
-  - User gave a `.md` file: append the plan to that file and reply only `check the plan <filename.md>`.
-  - Otherwise: show the plan in chat and wait for approval, then implement it.
-- While implementing, builds are allowed; do NOT run, add, modify, or delete tests. When the user invokes a skill, that skill's own rules override this one (e.g. `resolve-comment` and `unit-test` may handle tests). Once the user confirms the change works (or you ask them), offer to write or run tests via the `unit-test` skill.
-- Once a bug fix is confirmed working, ask the user (use ask_user) whether to generate the Root cause and Nature of the fix messages via the `bug-summary` skill. Generate only if they say yes.
-- Do NOT stage by any means (`git add`, `git mv`, `git rm`, etc.), and do NOT run `git commit` or `git push`, unless the user asks (only exception: `git add` on resolved files during an `apply-pr` conflict). Use plain file moves/deletes instead. Only suggest commit messages as text.
+- Before changing code, follow nearby examples for structure, naming, formatting, and patterns (React, ASP.NET Web API, SQL/DACPAC). Don't invent conventions; call out conflicts.
+- Plan first for every new story, bug, feature, or change request, per `plan-it`. Skip for questions, trivial edits (one file, no logic change), and tasks handled by another skill.
+- No running, adding, modifying, or deleting tests while implementing (builds are fine), unless a skill (`unit-test`, `resolve-comment`) applies. After the user confirms the change works, offer `unit-test`.
+- After a confirmed bug fix, ask (ask_user) whether to run `bug-summary`; generate only if yes.
+- Never stage, commit, or push unless asked (exception: `git add` on resolved files in an `apply-pr` conflict). Use plain file moves/deletes. Suggest commit messages as text only.
 - Keep changes minimal and scoped to the request.
-- Reply in one line or a few words, unless a skill specifies another output format (e.g. `bug-summary` two sections, `plan-it` plan shown in chat, `resolve-comment` reply text). Explain in detail only when asked.
-- Azure DevOps access always uses the PAT in env var `AZDO_PAT`. Never print, echo, log, or write it anywhere (see `./skills/azure-devops/SKILL.md`).
+- Reply in one line or a few words unless a skill sets another format; explain in detail only when asked.
+- Azure DevOps uses only env var `AZDO_PAT`; never print or store it (see `azure-devops` skill).

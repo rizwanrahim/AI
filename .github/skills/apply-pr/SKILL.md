@@ -11,23 +11,19 @@ Apply only the PR's own commits to the current branch. Skip merge commits and un
 1. Get the PR number from the message or URL (`https://dev.azure.com/{org}/{project}/_git/{repo}/pullrequest/{id}`). Get its target branch `{base}` and source branch `{source}` from the user; ask if unknown.
 2. Run `git status --porcelain`. If not empty, stop and ask the user to commit or stash.
 3. Fetch: `git fetch origin {base} {source}`. The PR tip is `FETCH_HEAD`.
-4. List the PR's commits, oldest first, from the merge base (safe even if base was merged into the PR). If the clone is shallow (`git rev-parse --is-shallow-repository` prints `true`), run `git fetch --unshallow` first. Commands are PowerShell; adapt for other shells:
+4. List the PR's commits, oldest first, from the merge base. If shallow (`git rev-parse --is-shallow-repository` prints `true`), run `git fetch --unshallow` first. PowerShell:
    `$mb = git merge-base origin/{base} FETCH_HEAD` then `git log --no-merges --reverse --format=%H "$mb..FETCH_HEAD"`
-5. Run `$start = git rev-parse HEAD`, then apply: `git cherry-pick -x {sha1} {sha2} ...` (`-x` records the source commit). A commit that is already applied or becomes empty: `git cherry-pick --skip` and mention it.
-6. No commits listed in step 4 (squash or rebase merge): find the merged commit on `origin/{base}` (`git log origin/{base} --grep "PR {number}" -n 5 --format="%H %s"`; Azure DevOps titles it `Merged PR {number}: ...`), confirm with the user if ambiguous, and cherry-pick it.
+5. Run `$start = git rev-parse HEAD`, then `git cherry-pick -x {sha1} {sha2} ...`. An already-applied or empty commit: `git cherry-pick --skip` and mention it.
+6. Edge case, no commits in step 4 (squash/rebase merge): find the merged commit (`git log origin/{base} --grep "PR {number}" -n 5 --format="%H %s"`; titled `Merged PR {number}: ...`), confirm with the user if ambiguous, and cherry-pick it.
 7. Reply in one line: applied short SHAs, or the conflict state.
 
 ## Conflicts
-- Edit only the conflicting hunks, and only to add the PR's changed lines. Keep the current branch's other code as is.
-- Never replace a whole file with the PR's version (no `git checkout --theirs/--ours <file>`, no copying the file over).
-- Resolve only files the PR touched, keeping both sides' intent. Then `git add` only those resolved files (the one allowed staging exception) and `git cherry-pick --continue`.
-- Commit that becomes empty: `git cherry-pick --skip` and mention it.
-- If a conflict is unclear, stop and ask. Never guess.
-- `git cherry-pick --abort` only if the user asks.
+- Edit only conflicting hunks, only to add the PR's changed lines; keep the branch's other code. Never take a whole file from either side (no `--theirs/--ours`, no file copy).
+- Resolve only files the PR touched, keeping both sides' intent. `git add` only those files (the one allowed staging exception), then `git cherry-pick --continue`.
+- If unclear, stop and ask. `git cherry-pick --abort` only if asked.
 
 ## Rules
-- Stay on the current branch. Never switch, create, or delete branches.
-- Never pick merge commits or base-into-PR merges.
-- Don't push, amend, or rebase unless asked.
-- Touch only the lines in the PR's diff. Don't reformat, fix, or "improve" other lines in those files.
-- After applying, check `git diff $start HEAD --stat` (`$start` from step 5) against the PR's file list; report any extra file or unexpected change.
+- Stay on the current branch; never switch, create, or delete branches.
+- Never pick merge commits. Don't push, amend, or rebase unless asked.
+- Don't reformat or "improve" lines outside the PR's diff.
+- After applying, check `git diff $start HEAD --stat` against the PR's file list; report any extra file.

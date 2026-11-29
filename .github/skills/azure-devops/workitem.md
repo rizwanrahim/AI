@@ -1,6 +1,6 @@
 # Azure DevOps Work Item
 
-Follow the **Auth** rules in `SKILL.md` (PAT scope: Work Items - Read).
+Follow the **Auth** rules in `SKILL.md`.
 
 ## Inputs
 - Work item ID or URL `https://dev.azure.com/{org}/{project}/_workitems/edit/{id}`.
@@ -18,20 +18,5 @@ Follow the **Auth** rules in `SKILL.md` (PAT scope: Work Items - Read).
 
 ## Script behavior (do not reimplement)
 - Appends new items; replaces the section if the Id already exists.
-- Bug -> Repro Steps; every other type (Story, Task, Feature, Epic) -> Acceptance Criteria. Empty fields -> `_None provided._`. HTML is stripped.
-- Only Id, Title, Description, and Acceptance Criteria/Repro Steps are pulled and saved; nothing else.
-
-## Example output
-```markdown
-## [12399] Login page throws 500 on empty username
-
-### Description
-Submitting the login form with an empty username returns an HTTP 500 error.
-
-### Repro Steps
-1. Open /login
-2. Leave username blank and click Sign in
-3. Observe the 500 error instead of a validation message
-
----
-```
+- Bug -> Repro Steps; other types -> Acceptance Criteria. Empty -> `_None provided._`. HTML stripped. Only Id, Title, Description, and Acceptance Criteria/Repro Steps are saved.
+- Output format: `## [<id>] <title>`, then `### Description`, then `### Repro Steps` or `### Acceptance Criteria`, then `---`.

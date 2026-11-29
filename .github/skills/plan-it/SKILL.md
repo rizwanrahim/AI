@@ -9,7 +9,7 @@ description: Turns a story or bug into an implementation plan with Before/After 
 1. **Get the input.** Use the chat text or the given `.md` file. Never invent details; if something blocking is missing, ask once using `ask_user` (if it is unavailable, ask in chat and wait).
 2. **Investigate minimally.** Find the closest existing example and follow its patterns. Open only files you will change or copy from, and re-read the exact lines you will quote in Before blocks. For bugs, locate the root cause before planning the fix.
 3. **Write the plan** using the format below, then deliver it as described in **Output**.
-4. **Never edit source code while planning.** After approval, implement exactly the plan. Do not run or write tests until the user confirms the change works.
+4. **Never edit source code while planning.** After approval, implement exactly the plan.
 
 ## Output
 **Input was a `.md` file:**
@@ -60,5 +60,5 @@ Why: <one line>
 - Code must be complete: imports, registrations, and tests included. No `...` inside changed code.
 - Before blocks must match the source exactly; show only changed lines plus context, not whole files.
 - Small change (one or two files, few lines): use a compact plan with only Approach, Code Changes, and Verification.
+- Large or new files: describe the change and show only the key lines instead of full Before/After.
 - Reference code per **File references** in `../conventions.md`.
-- Be brief: no filler or repeated explanations.
