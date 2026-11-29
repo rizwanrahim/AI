@@ -5,7 +5,7 @@ description: Writes, updates, or fixes React (.tsx/.ts) or C# unit tests, editin
 
 # Unit Test
 
-Follow the **Test files** and **Test commands** rules in `../shared/conventions.md`. Invoking this skill overrides the global "no tests while implementing" rule.
+Follow the **Test files** and **Test commands** rules in `../conventions.md`. Invoking this skill overrides the global "no tests while implementing" rule.
 
 ## Steps
 1. Identify the stack: `package.json` (React) or `*.csproj`/`*.sln` (C#). If both exist, pick the stack of the target file; ask if still unclear.

@@ -3,7 +3,7 @@
 ## Skills
 Read the matching skill before starting a task. Each skill lives in `./skills/<name>/SKILL.md` (paths relative to this file); its front-matter `description` says when to use it. Available: `azure-devops`, `unit-test`, `resolve-comment`, `plan-it`, `git-message`, `bug-summary`, `apply-pr`, `project-conventions`.
 
-Shared rules live in `./skills/shared/conventions.md`; Azure DevOps script code lives in `./skills/azure-devops/azure-devops.psm1`. Scripts are PowerShell (Windows PowerShell 5.1 or 7).
+Shared rules live in `./skills/conventions.md`; Azure DevOps script code lives in `./skills/azure-devops/azure-devops.psm1`. Scripts are PowerShell (Windows PowerShell 5.1 or 7).
 
 ## Rules
 - Before changing code, inspect nearby examples and follow the project's existing structure, naming, formatting, and patterns for the relevant React, ASP.NET Web API, and SQL/DACPAC components. Do not invent conventions; call out conflicts or necessary deviations.

@@ -1,6 +1,6 @@
 # Skills
 
-Each skill lives in `<name>/SKILL.md`. Shared rules are in `shared/conventions.md`.
+Each skill lives in `<name>/SKILL.md`. Shared rules are in `conventions.md`.
 
 | Skill | Trigger | Input | Output |
 |---|---|---|---|
@@ -15,8 +15,8 @@ Each skill lives in `<name>/SKILL.md`. Shared rules are in `shared/conventions.m
 
 ## Shared rules
 - Azure DevOps authentication and API helpers: `azure-devops/SKILL.md`, `azure-devops/azure-devops.psm1`
-- Test files and commands: `shared/conventions.md`
-- File and work-item references: `shared/conventions.md`
+- Test files and commands: `conventions.md`
+- File and work-item references: `conventions.md`
 
 ## Setup (Azure DevOps skills)
 1. Create a PAT with the scopes listed under **PAT scopes** in `azure-devops/SKILL.md`.

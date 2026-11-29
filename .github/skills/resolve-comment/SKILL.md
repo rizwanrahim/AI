@@ -5,7 +5,7 @@ description: Replies to PR review comments with a short status-prefixed reply, f
 
 # Resolve PR Review Comment
 
-Uses `../shared/conventions.md` (**File references**).
+Uses `../conventions.md` (**File references**).
 
 ## Input
 The review comment(s) already in chat (pasted text or a screenshot).

@@ -60,5 +60,5 @@ Why: <one line>
 - Code must be complete: imports, registrations, and tests included. No `...` inside changed code.
 - Before blocks must match the source exactly; show only changed lines plus context, not whole files.
 - Small change (one or two files, few lines): use a compact plan with only Approach, Code Changes, and Verification.
-- Reference code per **File references** in `../shared/conventions.md`.
+- Reference code per **File references** in `../conventions.md`.
 - Be brief: no filler or repeated explanations.
