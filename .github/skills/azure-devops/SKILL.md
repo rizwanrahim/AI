@@ -20,5 +20,4 @@ Scripts live next to this file and import `azure-devops.psm1`. Follow **File ref
 ## PR comments
 Input: `https://dev.azure.com/{org}/{project}/_git/{repo}/pullrequest/{id}`.
 1. Run `.\get-pr-comments.ps1 -Url <pr-url>`.
-2. Show its output as is, one line per comment: `<user>: <filename> - <comment>`.
-3. End with: `Found <n> active comments. Say "resolve them" to start.` Then stop; do not read code or edit (resolving is the `resolve-comment` skill).
+2. Show its output as is: one line per comment (`<user>: <filename> - <comment>`), ending with its own `Found <n> active comments...` line. Then stop; do not read code or edit (resolving is the `resolve-comment` skill).
