@@ -15,7 +15,7 @@ Rules referenced by more than one skill. Change them here only.
 - Full run: `npm run testCI` / `dotnet test`.
 
 ## File and work-item references
-- Code: write as `file-name:line` in backticks, e.g. `spread.ts:42`, using the line number after the edit.
+- Code: write as `file-name:line` in backticks, e.g. `spread.ts:42`; use a range like `spread.ts:42-50` when the code spans multiple lines, using the line number after the edit.
 - Work items: write Azure DevOps work items as `!<id>`, e.g. `!12399`.
 - Markdown input: reference `.md` files by their workspace-relative path.
 - Apply these rules to plans, test reports, PR replies, and bug summaries.

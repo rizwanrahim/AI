@@ -17,7 +17,7 @@ Read the changes (`git diff HEAD` for staged plus unstaged, or `git diff <base>.
 - Each section is one detailed paragraph, no bullets or code fences.
 - Root cause: what was wrong, where (file, function, or component), why it happened, and the condition that triggered the bug.
 - Nature of the fix: what changed and where, how it removes the root cause, and any behavior or side effect to be aware of.
-- In both sections, reference the code as `FileName.ext:line` in backticks (e.g. `spread.ts:42`), using the file name and line number from the diff. Root cause points to the faulty code (pre-change line numbers); Nature of the fix points to the changed code (post-change line numbers).
+- In both sections, reference the code as `FileName.ext:line` in backticks (e.g. `spread.ts:42`; use a range like `spread.ts:42-50` when the code spans multiple lines), using the file name and line number from the diff. Root cause points to the faulty code (pre-change line numbers); Nature of the fix points to the changed code (post-change line numbers).
 - Be specific (real files, functions, values from the diff) and describe the cause, not the symptom; never "fixed the issue".
 - Plain wording a reviewer can paste into a PR or work item. No tests, ticket numbers, or commit-style prefixes unless asked.
 - If the cause isn't clear from the diff, ask instead of guessing (this replaces the two-section output).

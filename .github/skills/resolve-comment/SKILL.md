@@ -28,6 +28,7 @@ Optional story context: a work-item `.md` file or acceptance criteria in chat. I
 - Always include a `file-name:line` reference.
 - When story context is supplied, include `!<id>` and a short requirement summary where it materially explains the change or no-change decision.
 - Example: `Fixed: !12399 requires the Admin option in the navigation bar, so it is now shown for admin users in nav.ts:58.`
+- When the code spans multiple lines, reference a range, e.g. `handler.ts:20-25`.
 - Example: `False positive: the value is already validated by the caller in handler.ts:20, so a second check here would be redundant.`
 
 ## Prefixes
