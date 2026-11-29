@@ -1,5 +1,5 @@
 ---
-name: fetch-pr-comments
+name: fetch-azure-devops-pr
 description: Lists active comment threads of an Azure DevOps pull request from its URL. Use when the user gives a PR URL and asks to fetch, list, or show its review comments.
 ---
 

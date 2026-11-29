@@ -6,12 +6,12 @@ Each skill lives in `<name>/SKILL.md`. Shared rules are in `shared/conventions.m
 |---|---|---|---|
 | `plan-it` | Plan or scope a story, bug, feature, or change | Chat or Markdown | Implementation plan |
 | `unit-test` | Add, cover, repair, or fix React/C# tests | Test request or diff | Test result |
-| `fetch-pr-comments` | List active Azure DevOps PR comments | PR URL | Numbered comment list |
+| `fetch-azure-devops-pr` | List active Azure DevOps PR comments | PR URL | Numbered comment list |
 | `resolve-comment` | Address PR comments | Pasted comments or screenshot, optional story context | Paste-ready replies |
 | `apply-pr` | Cherry-pick or backport a PR | PR URL/number and base branch | Applied commits or conflict state |
 | `git-message` | Generate a commit message | Git diff | One commit-message line |
 | `bug-summary` | Summarize a completed bug fix | Diff and bug context | Root cause and nature of fix |
-| `azure-devops` | Fetch and save a work item | Work-item ID/URL and output path | Markdown work-item entry |
+| `fetch-azure-workitem` | Fetch and save a work item | Work-item ID/URL and output path | Markdown work-item entry |
 | `project-conventions` | Set up or update project coding conventions | Project files | Approved project-specific instructions |
 
 ## Shared rules
@@ -26,6 +26,6 @@ Each skill lives in `<name>/SKILL.md`. Shared rules are in `shared/conventions.m
 3. Scripts run on Windows PowerShell 5.1 or PowerShell 7.
 
 ## Scripts
-- `azure-devops/get-azure-workitem.ps1`: saves a work item to a Markdown file.
-- `fetch-pr-comments/get-pr-comments.ps1`: lists active/pending PR comment threads.
+- `fetch-azure-workitem/get-azure-workitem.ps1`: saves a work item to a Markdown file.
+- `fetch-azure-devops-pr/get-pr-comments.ps1`: lists active/pending PR comment threads.
 - `shared/azure-devops.psm1`: shared auth, retry, and paging helpers.

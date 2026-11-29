@@ -1,5 +1,5 @@
 ---
-name: azure-devops
+name: fetch-azure-workitem
 description: Fetches an Azure DevOps story or bug (id, title, description, acceptance criteria or repro steps) and saves it to a Markdown file the user provides. Use when the user gives a work item ID or URL and asks to fetch, export, or save it.
 ---
 

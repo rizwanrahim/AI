@@ -11,8 +11,8 @@ Rules referenced by more than one skill. Change them here only.
 ### PAT scopes
 | Skill | Scope |
 |---|---|
-| azure-devops | Work Items - Read |
-| fetch-pr-comments | Code - Read |
+| fetch-azure-workitem | Work Items - Read |
+| fetch-azure-devops-pr | Code - Read |
 
 ## Test files
 - React: `*.test.tsx`, `*.test.ts`, `*.spec.tsx`. C#: `*Tests.cs` in test projects.
