@@ -14,9 +14,12 @@ Follow the **Auth** rules in `SKILL.md`.
    .\get-azure-workitem.ps1 -Url <work-item-url> -OutFile <path-to-md>
    ```
    Add `-Org <org> -Project <project>` (with `-Id`) only to override the git remote values.
-2. Reply with the script's one-line output (`Saved! [<id>] <title> -> <file path>`) and stop.
+2. Reply per **Output** and stop.
 
 ## Script behavior (do not reimplement)
 - Appends new items; replaces the section if the Id already exists.
 - Bug -> Repro Steps; other types -> Acceptance Criteria. Empty -> `_None provided._`. HTML stripped. Only Id, Title, Description, and Acceptance Criteria/Repro Steps are saved.
 - Output format: `## [<id>] <title>`, then `### Description`, then `### Repro Steps` or `### Acceptance Criteria`, then `---`.
+
+## Output
+The script's one-line output: `Saved! [<id>] <title> -> <file path>`.
