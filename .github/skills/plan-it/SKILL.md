@@ -42,6 +42,12 @@ Why: <one line>
 
 ## Verification
 <how to test, including tests to add>
+
+## Callers (backend changes only)
+<one call chain per line, from API down to the changed item, using " > ". Wrap the API route, every method, and the SP name each in its own backticks:
+`API route` > `Method1` > `Method2` > `SP_Name` (changed item is an SP)
+`API route` > `Method1` > `Method2` (changed item is Method2)
+Non-API entry points use the same format, starting from the trigger: `AzureFunction FunctionName` > `Method1` > `SP_Name`, likewise for background jobs, timers, queue/service bus handlers, or other services>
 ```
 
 ## Rules
@@ -51,6 +57,7 @@ Why: <one line>
 - Before blocks must match the source exactly; show only changed lines plus context, not whole files.
 - Small change (one or two files, few lines): use a compact plan with only Approach, Code Changes, and Verification.
 - Large modified files: describe the change and show only the key lines instead of full Before/After. New files always get full content.
+- If the plan changes backend code (SQL stored procedure or Web API method), end the plan with a `## Callers` section (also in compact plans). Search the codebase to trace each changed SP/method up to every entry point that calls it: API endpoints and also Azure Functions, background jobs, or any other backend caller (search the whole repo, not just the API project), and write each as a chain `API route` > `Method1` > `Method2` > `SP_Name`, with each API route, method, and SP name in its own backticks (end at the changed method if no SP is changed); one line per distinct chain. Skip the section for frontend-only plans. Never guess; write "No callers found" if none.
 - Reference code per **File references** in `../conventions.md`.
 
 ## Output
