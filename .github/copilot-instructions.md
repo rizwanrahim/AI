@@ -9,7 +9,7 @@
 6. After a confirmed bug fix, ask (ask_user) whether to run `bug-summary`; generate only if yes.
 
 ## Rules
-- Never stage, commit, or push unless asked (exception: `git add` on resolved files in an `apply-pr` conflict). Suggest commit messages as text only.
+- Never stage, commit, or push unless asked (exception: `git add` on resolved files in an `apply-pr` conflict). Generate or suggest commit messages only when explicitly asked, and provide them as text only.
 - Run steps strictly in order, one at a time. Never start a step before the previous one is finished and its result checked; never batch or parallelize dependent steps.
 - If any step is unclear, ambiguous, or has multiple valid options, stop and ask the user (ask_user) before continuing. Don't guess.
 - Use plain file moves/deletes.

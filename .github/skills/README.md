@@ -9,7 +9,7 @@ Each skill lives in `<name>/SKILL.md`. Shared rules are in `conventions.md`.
 | `azure-devops` | Fetch/save a work item, or list active PR comments | Work-item ID/URL and output path, or PR URL | Markdown work-item entry, or comment list |
 | `resolve-comment` | Address PR comments | Pasted comments or screenshot, optional story context | Paste-ready replies |
 | `apply-pr` | Cherry-pick or backport a PR | PR URL/number and base branch | Applied commits or conflict state |
-| `git-message` | Generate a commit message | Git diff | One commit-message line |
+| `git-message` | Generate a commit message only when explicitly requested | Git diff | One commit-message line |
 | `bug-summary` | Summarize a completed bug fix | Diff and bug context | Root cause and nature of fix |
 | `project-conventions` | Set up or update project coding conventions | Project files | Approved project-specific instructions |
 

@@ -5,6 +5,8 @@ description: Writes a single-line, all-lowercase Git commit message with a type 
 
 # Git Message
 
+Generate or suggest a commit message only when the user explicitly asks for one.
+
 ## Steps
 1. If no context was given, read `git diff --staged`, or `git diff` if nothing is staged.
 2. Pick the prefix: add, update (intended behavior/content change), fix (bug that existed before; review-feedback changes use the underlying change's prefix), refactor, remove, docs, style, test, chore.
